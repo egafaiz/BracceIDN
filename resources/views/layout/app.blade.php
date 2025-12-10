@@ -16,10 +16,10 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Outfit', 'sans-serif'], // Font sesuai desain modern
+                        sans: ['Outfit', 'sans-serif'],
                     },
                     colors: {
-                        'bracce-gold': '#BFA05A', // Warna Emas dimbil dari gambar
+                        'bracce-gold': '#BFA05A',
                         'bracce-dark': '#1F1F1F',
                     }
                 }
@@ -29,7 +29,7 @@
 </head>
 <body class="bg-white text-bracce-dark font-sans antialiased">
 
-    <nav class="fixed w-full z-50 top-0 start-0 bg-white py-6">
+    <nav class="fixed w-full z-50 top-0 start-0 bg-white/95 backdrop-blur-md py-4 shadow-sm">
         <div class="max-w-screen-xl mx-auto px-6 md:px-12 flex flex-wrap items-center justify-between">
 
             <a href="{{ route('home') }}" class="flex items-center">
@@ -45,7 +45,8 @@
                 <a href="{{ route('store') }}" class="text-base hover:text-bracce-gold transition {{ request()->routeIs('store') ? 'text-bracce-gold font-medium' : 'text-gray-600' }}">Store</a>
             </div>
 
-            <div class="flex items-center gap-6">
+            <div class="flex items-center gap-4">
+
                 <a href="{{ route('download') }}" class="hidden md:inline-block border border-black text-black px-6 py-2.5 rounded-full hover:bg-black hover:text-white transition text-sm font-medium">
                     Download App
                 </a>
@@ -55,6 +56,22 @@
                     <span class="text-gray-300 font-light">|</span>
                     <a href="{{ route('lang.switch', 'id') }}" class="{{ app()->getLocale() == 'id' ? 'text-bracce-dark' : 'text-gray-400' }}">ID</a>
                 </div>
+
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-bracce-dark focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white border-t border-gray-100 shadow-lg">
+            <div class="flex flex-col p-6 space-y-4 text-center font-medium">
+                <a href="{{ route('home') }}" class="block py-2 hover:text-bracce-gold">Home</a>
+                <a href="{{ route('about') }}" class="block py-2 hover:text-bracce-gold">About</a>
+                <a href="{{ route('menu') }}" class="block py-2 hover:text-bracce-gold">Menu</a>
+                <a href="{{ route('store') }}" class="block py-2 hover:text-bracce-gold">Store</a>
+                <a href="{{ route('download') }}" class="block py-2 text-bracce-gold border border-bracce-gold rounded-full mt-2">Download App</a>
             </div>
         </div>
     </nav>
@@ -62,6 +79,15 @@
     <main class="pt-32 min-h-screen">
         @yield('content')
     </main>
+
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+    </script>
 
 </body>
 </html>
